@@ -1,0 +1,5 @@
+ab938d0c24f73dac5c43b36426dde850e0a16b9c 2026-12-20 12:32:12 +0530 Kernel Port <port@local> build: drop -Wno-error=incompatible-pointer-types
+0e3fcfa26eb3fd3236ced849b399654a4d225551 2026-12-20 12:32:12 +0530 Kernel Port <port@local> cfg80211: fix callback signatures for Linux 6.7-7.0
+2598abd3efd3e20b8ca2d3b15371d1b063198757 2026-12-20 12:32:12 +0530 Kernel Port <port@local> security: rename private SHA256 symbols to avoid kernel collision
+a61f302ac71627d5bd40ca30def40184317a2270 2026-12-20 12:32:12 +0530 Kernel Port <port@local> timer: migrate to timer_delete_sync and add from_timer compat
+2d8b22d487760345faa65d2f5d0249f49ba88648 2026-12-20 12:10:57 +0530 Kernel Port <port@local> Baseline: existing 6.8 build fixes (Makefile ccflags, linux/timer.h include)
