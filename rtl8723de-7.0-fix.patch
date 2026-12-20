@@ -1,0 +1,46 @@
+--- a/include/rtw_wifi_regd.h
++++ b/include/rtw_wifi_regd.h
+@@ -19,7 +19,8 @@
+ 	COUNTRY_CODE_MAX
+ };
+ 
+-int rtw_regd_init(_adapter *padapter);
++struct wiphy;
++int rtw_regd_init(struct wiphy *wiphy);
+ void rtw_reg_notify_by_driver(_adapter *adapter);
+ 
+ #endif /* __RTW_WIFI_REGD_H__ */
+--- a/os_dep/linux/wifi_regd.c
++++ b/os_dep/linux/wifi_regd.c
+@@ -519,9 +519,8 @@
+ 	return NULL;
+ }
+ 
+-int rtw_regd_init(_adapter *padapter)
++int rtw_regd_init(struct wiphy *wiphy)
+ {
+-	struct wiphy *wiphy = padapter->rtw_wdev->wiphy;
+ 
+ #if 0
+ 	if (rtw_regd == NULL) {
+--- a/os_dep/linux/ioctl_cfg80211.c
++++ b/os_dep/linux/ioctl_cfg80211.c
+@@ -6671,9 +6671,6 @@
+ 			rtw_cfg80211_init_ht_capab(padapter, &bands->ht_cap, NL80211_BAND_5GHZ, rf_type);
+ 	}
+ #endif
+-	/* init regulary domain */
+-	rtw_regd_init(padapter);
+-
+ 	/* copy mac_addr to wiphy */
+ 	_rtw_memcpy(wiphy->perm_addr, adapter_mac_addr(padapter), ETH_ALEN);
+ 
+@@ -6973,6 +6970,8 @@
+ 	rtw_cfgvendor_attach(wiphy);
+ #endif
+ 
++	/* Must be applied before wiphy_register(); it takes RTNL internally. */
++	rtw_regd_init(wiphy);
+ 	return wiphy_register(wiphy);
+ }
+ 
